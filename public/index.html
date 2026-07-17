@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bracketly | Tournament Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <a class="brand" href="/">BRACKETLY<span>.</span></a>
+        <p class="eyebrow">Tournament control center</p>
+        <h1>Run the competition.<br /><em>Own the podium.</em></h1>
+        <p class="intro">Create competitors and events, register your field, then follow every point in real time.</p>
+      </header>
+
+      <section class="workspace">
+        <div class="forms">
+          <article class="card accent-card">
+            <span class="step">01 / BUILD THE ROSTER</span>
+            <h2>Add a player</h2>
+            <form id="player-form">
+              <label>Full name<input name="name" required placeholder="Avery Morgan" /></label>
+              <label>Email<input name="email" type="email" required placeholder="avery@example.com" /></label>
+              <label>Country<input name="country" required placeholder="India" /></label>
+              <button type="submit">Create player <span>→</span></button>
+            </form>
+          </article>
+
+          <article class="card">
+            <span class="step">02 / OPEN THE EVENT</span>
+            <h2>Create a tournament</h2>
+            <form id="tournament-form">
+              <label>Event name<input name="name" required placeholder="Summer Cup" /></label>
+              <label>Player capacity<input name="maxPlayers" type="number" min="1" required placeholder="16" /></label>
+              <button type="submit">Create tournament <span>→</span></button>
+            </form>
+          </article>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-heading"><span class="pulse"></span> Match desk</div>
+          <form id="register-form" class="action-form">
+            <h3>Register player</h3>
+            <div class="input-row"><input name="tournamentId" type="number" min="1" required placeholder="Tournament ID" /><input name="playerId" type="number" min="1" required placeholder="Player ID" /></div>
+            <button type="submit">Add to field</button>
+          </form>
+          <form id="score-form" class="action-form">
+            <h3>Submit score</h3>
+            <div class="input-row three"><input name="tournamentId" type="number" min="1" required placeholder="Tournament ID" /><input name="playerId" type="number" min="1" required placeholder="Player ID" /><input name="score" type="number" min="0" step="any" required placeholder="Score" /></div>
+            <button type="submit">Record score</button>
+          </form>
+          <p class="hint">IDs are shown in each success message. Keep them handy to manage an event.</p>
+        </aside>
+      </section>
+
+      <section class="leaderboard-section">
+        <div class="board-top">
+          <div><p class="eyebrow">Live standings</p><h2>Leaderboard</h2></div>
+          <form id="leaderboard-form"><input name="tournamentId" type="number" min="1" required placeholder="Tournament ID" /><button type="submit">Load board</button></form>
+        </div>
+        <div id="empty-board" class="empty-state">Enter a tournament ID to see the current standings.</div>
+        <div id="leaderboard" hidden>
+          <div class="table-head"><span>Rank</span><span>Competitor</span><span>Country</span><span>Score</span></div>
+          <div id="leaderboard-rows"></div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
